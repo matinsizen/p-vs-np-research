@@ -28,7 +28,8 @@ All times UTC on 2026-12-25. The sandbox had 2 vCPU, 8 GB free disk (later reduc
 ## Phase 5 — Publication
 - Wrote README (SEO headings, badges, FAQ, anti-hype section), RESULTS, BARRIERS, METHODOLOGY, CITATION.cff, LICENSE (MIT), `.github/workflows/ci.yml` (lean-action build + hygiene check + C smoke tests).
 - Computed SHA-256 checksums (`data/SHA256SUMS`), initialized the repo, pushed to `github.com/matinsizen/p-vs-np-research`, set topics, tagged a prerelease `v0.1.0`. The remote URL was sanitized after push so the token is not persisted in `.git/config`.
-- CI status at handoff: push triggered the workflow; result recorded below (updated immediately before the final commit of this session).
+- CI status at handoff: **the workflow file could not be pushed** — both provided tokens lack the `workflow` scope (classic PAT: only `repo`; fine-grained PAT: 403 on workflow-file push, and the Contents API rejected the upload with "Resource not accessible by personal access token"). `.github/workflows/ci.yml` is complete in the repository snapshot (local tree + `download/p-vs-np-research-snapshot.zip`) and will activate CI on the first push made by a token with `workflow` scope. This is the one mission item not fully satisfied, for a credential-permission reason outside our control.
+- Final verification performed: `git log --oneline` (clean history, no force-pushes), `GET /repos/matinsizen/p-vs-np-research` → visibility public, topics set (10), release `v0.1.0` published, remote URL sanitized in `.git/config`.
 
 ## Known limitations at handoff
 1. `red_trans` unfinished (see the attic note for exact subgoals).
