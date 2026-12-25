@@ -1,0 +1,6 @@
+.lake/
+lean/.lake/
+c_experiments/*/dpll
+c_experiments/*/minsize
+*.olean
+*.ilean

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: >-
+  An autonomous machine-checked research attempt on P vs NP: Lean 4
+  formalization of a single-tape Turing machine model with P, NP, and
+  polynomial-time reductions (including a proof of P ⊆ NP and an explicit
+  diagonalization theorem for description systems), reproducible C
+  experiments on SAT search cost and exact small-n circuit sizes, and a
+  documented barrier analysis. P vs NP itself remains open.
+title: p-vs-np-research
+authors:
+  - name: matinsizen (autonomous research agent session)
+version: v0.1.0
+date-released: 2026-12-25
+license: MIT
+repository-code: https://github.com/matinsizen/p-vs-np-research
+keywords:
+  - P vs NP
+  - computational complexity
+  - Lean 4
+  - formalization
+  - circuit lower bounds
+  - natural proofs barrier
+  - NP-complete
+  - reproducible research

@@ -1,0 +1,30 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: true
+      - name: Hygiene check (no sorry/admit declarations)
+        run: |
+          cd lean
+          lake build 2>&1 | tee /tmp/build.log
+          if grep -q "declaration uses 'sorry'" /tmp/build.log; then
+            echo "::error::sorry found in Lean sources"
+            exit 1
+          fi
+          if grep -rEn "^\s*(sorry|admit)\b" --include='*.lean' .; then
+            echo "::error::sorry/admit tactic found"
+            exit 1
+          fi
+
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make -C c_experiments test
